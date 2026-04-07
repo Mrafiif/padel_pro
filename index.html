@@ -983,7 +983,7 @@
 
         <div class="location-detail">
           <div class="loc-icon">📍</div>
-          <div><div class="loc-label">Alamat</div><div class="loc-value">Jl. Pelajar Pejuang No. 45, Buah Batu,<br>Bandung, Jawa Barat 40264</div></div>
+          <div><div class="loc-label">Alamat</div><div class="loc-value">Jl. Senopati No. 12, Kebayoran Baru,<br>Jakarta Selatan, DKI Jakarta 12110</div></div>
         </div>
         <div class="location-detail">
           <div class="loc-icon">🕐</div>
@@ -1004,7 +1004,7 @@
           <div class="map-grid"></div>
           <div class="map-pin">📍</div>
           <strong style="z-index:1;font-size:18px;font-weight:700">PadelPro Arena</strong>
-          <div class="map-label">Jl. Pelajar Pejuang No. 45, Bandung</div>
+          <div class="map-label">Jl. Senopati No. 12, Jakarta Selatan</div>
           <button onclick="window.open('https://maps.google.com', '_blank')" style="z-index:1;background:var(--lime);color:var(--black);border:none;padding:12px 28px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px">Buka di Google Maps →</button>
         </div>
       </div>
@@ -1018,11 +1018,11 @@
     <div class="footer-grid">
       <div>
         <div class="footer-logo">PadelPro</div>
-        <div class="footer-desc">Lapangan padel premium dengan standar internasional di Jakarta. Booking mudah, fasilitas terbaik, pengalaman bermain yang tak terlupakan.</div>
+        <div class="footer-desc">Lapangan padel premium dengan standar internasional di Jakarta Selatan. Booking mudah, fasilitas terbaik, pengalaman bermain yang tak terlupakan.</div>
         <div style="display:flex;gap:12px;margin-top:20px">
-          <a href="#" style="width:36px;height:36px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;transition:border-color .2s" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--border)'">📸</a>
-          <a href="#" style="width:36px;height:36px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;transition:border-color .2s" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--border)'">🐦</a>
-          <a href="#" style="width:36px;height:36px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;transition:border-color .2s" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--border)'">📱</a>
+          <a href="https://instagram.com" target="_blank" title="Instagram" style="width:36px;height:36px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;transition:border-color .2s" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--border)'">📸</a>
+          <a href="https://tiktok.com" target="_blank" title="TikTok" style="width:36px;height:36px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;transition:border-color .2s" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--border)'">🎵</a>
+          <a href="https://wa.me/6281234567890" target="_blank" title="WhatsApp" style="width:36px;height:36px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;transition:border-color .2s" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--border)'">💬</a>
         </div>
       </div>
       <div>
@@ -1055,8 +1055,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-copy">© 2025 PadelPro Arena. All rights reserved.</div>
-      <div class="footer-badge">⚡ Dibuat sebagai portofolio website padel</div>
+      <div class="footer-copy">© 2026 PadelPro Arena. All rights reserved.</div>
+      <div class="footer-badge">⚡ Booking online · Konfirmasi instan</div>
     </div>
   </div>
 </footer>
@@ -1106,7 +1106,7 @@
   <div class="admin-nav">
     <div class="admin-title">⚙ Admin Dashboard — PadelPro</div>
     <div style="display:flex;align-items:center;gap:12px">
-      <span style="font-size:13px;color:var(--text-muted)">Senin, 7 Apr 2025</span>
+      <span style="font-size:13px;color:var(--text-muted)">Selasa, 7 Apr 2026</span>
       <button class="admin-close" onclick="closeAdmin()">✕ Tutup Panel</button>
     </div>
   </div>
@@ -1454,6 +1454,13 @@ function handleUpload(e) {
 }
 
 function openAdmin() {
+  // Update tanggal admin secara dinamis
+  const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const now = new Date();
+  const dateStr = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  document.querySelector('.admin-nav span').textContent = dateStr;
+
   document.getElementById('admin-panel').classList.add('open');
   renderAdminTable();
   renderOccupancy();
@@ -1470,9 +1477,6 @@ document.getElementById('bookingModal').addEventListener('click', function(e) { 
 // ── INIT ──
 updateSlots();
 updateMiniSlots();
-
-// Announce page load
-setTimeout(() => showToast('🎾 PadelPro Arena', 'Website demo aktif. Coba fitur booking!'), 2000);
 </script>
 </body>
 </html>
